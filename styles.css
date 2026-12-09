@@ -191,16 +191,19 @@ button{cursor:pointer;font:inherit}
 @media print{
   .burger{display:none!important}
   .panel{display:none!important}
-  /* стекло: backdrop-filter не печатается — заменяем на плотную заливку */
-  .theme-glass section{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
-    background:linear-gradient(140deg,rgba(255,255,255,.88),rgba(240,249,255,.72))!important;
-    box-shadow:0 2px 8px rgba(13,59,102,.10)!important}
+  /* стекло: backdrop-filter и тени при печати дают артефакты — отключаем */
+  .theme-glass section,.theme-glass .head{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+    background:rgba(255,255,255,.88)!important;box-shadow:none!important}
+  .theme-glass h1,.theme-glass .role,.theme-glass h2,.theme-glass strong,
+  .theme-glass .skill .row span,.theme-glass .pitch .pv{filter:none!important}
+  .theme-glass .avatar,.theme-glass .bar,.theme-glass .bar i,
+  .theme-glass .tags span,.theme-glass .hobbies span,.theme-glass .pitch .pi{box-shadow:none!important}
   .theme-glass{background:transparent!important}
   .theme-pro,.theme-apple,.theme-gemini,.theme-plain,.theme-neon,.theme-pixel{background:transparent!important}
   .paper{width:210mm;min-height:0;padding:12mm;box-shadow:none;background:transparent!important}
   .cols2{grid-template-columns:1fr 200px!important}
   .colside{border-left:1px solid #d6dce5!important;padding-left:18px!important;border-top:none!important;margin-top:0!important}
-  .entry,.skill,.bullets li,.pitch,.head{break-inside:avoid;page-break-inside:avoid}
+  .entry,.skill,.skplain,.skgroup,.bullets li,.pitch,.head{break-inside:avoid;page-break-inside:avoid;-webkit-column-break-inside:avoid}
   section{break-inside:auto!important;page-break-inside:auto!important}
   .cols2{break-inside:auto!important}
 }
@@ -478,7 +481,7 @@ button{cursor:pointer;font:inherit}
   .paper::before,.theme-glass::before{display:none!important;content:none!important}
 
   /* фон рисуем на html: он покрывает КАЖДУЮ страницу целиком, без швов */
-  body{background:transparent!important}
+  body{background:transparent!important;overflow:visible!important}
   .paper{background:transparent!important}
 
   /* GRID при печати режется браузером как картинка -> переводим в обычный поток.
@@ -491,14 +494,14 @@ button{cursor:pointer;font:inherit}
   .colmain>section,.colside>section{break-inside:auto!important;page-break-inside:auto!important}
 
   /* записи и навыки НИКОГДА не разрываются пополам */
-  .entry,.skill,.bullets li,.pitch,.head,.cline{
-    break-inside:avoid!important;page-break-inside:avoid!important}
+  .entry,.skill,.skplain,.skgroup,.bullets li,.pitch,.head,.cline{
+    break-inside:avoid!important;page-break-inside:avoid!important;-webkit-column-break-inside:avoid!important}
   .entry{orphans:3;widows:3}
   h2{break-after:avoid!important;page-break-after:avoid!important}
 
   /* навыки и контакты в 2 колонки, чтобы не растягивать лист */
   .skills-grid{column-count:2;column-gap:20px}
-  .skill{-webkit-column-break-inside:avoid;break-inside:avoid}
+  .skill,.skplain,.skgroup{-webkit-column-break-inside:avoid;break-inside:avoid}
   .s-contacts .cline{display:inline-block;margin-right:20px;vertical-align:top}
   .hobbies{justify-content:flex-start}
   .colside .s-skills h2,.colside .s-hobby h2,.colside .s-contacts h2{text-align:left}
@@ -510,11 +513,7 @@ button{cursor:pointer;font:inherit}
 @media print{
   .printbg{display:block!important;position:fixed;top:0;left:0;right:0;bottom:0;
     width:100vw;height:100vh;z-index:-1}
-  .theme-glass .printbg{
-    background:
-      linear-gradient(160deg,#f2fbff 0%,#e9f3ff 30%,#eef1ff 62%,#e8f6fd 100%),
-      linear-gradient(28deg, rgba(120,190,255,.20), rgba(150,170,255,.10) 55%, rgba(90,220,235,.16));
-  }
+  .theme-glass .printbg{background:linear-gradient(160deg,#f2fbff 0%,#e9f3ff 48%,#eef1ff 100%)}
   .theme-neon .printbg{background:#0a0713}
   .theme-pixel .printbg{background:#1b1030}
   .theme-apple .printbg{background:#fbfbfd}
@@ -553,12 +552,18 @@ button{cursor:pointer;font:inherit}
   break-inside:avoid;-webkit-column-break-inside:avoid}
 .skgroup:first-child{margin-top:0}
 .skplain{font-size:calc(10.8px * var(--fit));line-height:1.45;margin-bottom:calc(4px * var(--fit));
-  padding-left:calc(9px * var(--fit));position:relative;break-inside:avoid}
-.skplain::before{content:'';position:absolute;left:0;top:calc(6px * var(--fit));
-  width:calc(3px * var(--fit));height:calc(3px * var(--fit));border-radius:50%;background:currentColor;opacity:.5}
+  break-inside:avoid;-webkit-column-break-inside:avoid}
+.skplain::before{content:'• ';opacity:.55;font-weight:700}
 .theme-pro .skgroup{color:#1f4e79;border-bottom:1px solid #dbe3ec;padding-bottom:3px}
 .theme-glass .skgroup{background:linear-gradient(90deg,#00458f,#0b7cae);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .theme-neon .skgroup{color:#3df0ff}
 .theme-gemini .skgroup{color:#4285f4}
 .theme-apple .skgroup{color:#6e6e73}
+
+/* навигация между страницами */
+.tabs{display:flex;gap:8px}
+.tabs a{padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;color:#9aa2b6;border:1px solid #2d3448}
+.tabs a.active{background:#7c5cff;border-color:#7c5cff;color:#fff}
+.pagetabs{margin-bottom:18px}
+.pagetabs a{font-size:12px;padding:6px 12px}
