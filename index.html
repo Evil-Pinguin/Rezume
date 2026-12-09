@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rezume — генератор резюме</title>
-<link rel="stylesheet" href="styles.css?v=20">
+<link rel="stylesheet" href="styles.css?v=21">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Press+Start+2P&family=Orbitron:wght@500;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -22,6 +22,9 @@
     <section class="group">
       <h2>Профессия (шаблон)</h2>
       <select id="preset">
+        <optgroup label="Актуальное">
+          <option value="projects">Акцент на проекты (без специальности · логопед + интенсивы)</option>
+        </optgroup>
         <optgroup label="Версии под конкретные вакансии">
           <option value="ai">Версия 3 — AI-разработчик (LLM, Python, интеграция ИИ)</option>
           <option value="research">Версия 1 — Аналитик (количественные исследования, inDrive)</option>
@@ -118,6 +121,6 @@
     <div id="paper" class="paper theme-neon"></div>
   </main>
 </div>
-<script src="app.js?v=20"></script>
+<script src="app.js?v=21"></script>
 </body>
 </html>
